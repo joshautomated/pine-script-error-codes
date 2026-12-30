@@ -2,9 +2,11 @@
 
 [![The table of Pine Script errors](media/table.jpg)](https://joshautomated.com/pine-errors)
 
-TradingView gives the errors of Pine Script a number: **CE** for the editor, **CW** for a warning, **RE** for a runtime error on the chart. This is a list of 83 of them, with the words of the message and what it means.
+TradingView gives the errors of Pine Script a number: **CE** for the editor, **CW** for a warning, **RE** for a runtime error on the chart. This is a list of 86 of them, with the words of the message and what it means.
 
 Every one was provoked on purpose in the Pine Editor or on a chart (version 6). Behind each number is a page with the broken script, the exact message and the mended script. To search by a pasted message: [joshautomated.com/pine-errors](https://joshautomated.com/pine-errors).
+
+**The whole script does not compile?** Paste it into the [Pine Script fixer](https://joshautomated.com/tools/pine-script-fixer). It mends old names, brackets, indents and types, turns versions 1 to 5 into version 6, and says what only you can decide. It runs in your browser, nothing is uploaded.
 
 ## Runtime errors (RE): the red mark on the chart
 
@@ -34,12 +36,13 @@ The indicator is on the chart, a red **!** stands next to its name, and a window
 | [RE10082](https://joshautomated.com/pine-errors/re10082) | Matrix.mult: columns must equal rows | Two matrices are multiplied whose shapes do not go together. |
 | [RE10108](https://joshautomated.com/pine-errors/re10108) | Cannot call shift() if array is empty | array.shift() or array.pop() is asked to take a value out of a list in which there is none. |
 | [RE10137](https://joshautomated.com/pine-errors/re10137) | Too many unique request.*() calls | The script fetches more than 40 other charts. That is the limit of the plan it runs on. |
+| [RE10139](https://joshautomated.com/pine-errors/re10139) | Memory limits exceeded | The script keeps more in its memory than TradingView allows. |
 | [RE10140](https://joshautomated.com/pine-errors/re10140) | The script creates too many plots | A script may draw at most 64 plots, and some of yours count more than once. |
 | [RE10142](https://joshautomated.com/pine-errors/re10142) | No volume is provided by the data vendor | Your data source gives no volume for this market, and the indicator cannot work without it. |
 | [RE10143](https://joshautomated.com/pine-errors/re10143) | The requested historical offset is beyond the buffer's limit | The script suddenly looks further back than it did on all bars before, and Pine has not kept that much. |
-| [(no number)](https://joshautomated.com/pine-errors/invalid-symbol) | Invalid symbol | The market that the script asks for does not exist, or it is written in another way. |
-| [(no number)](https://joshautomated.com/pine-errors/too-slow) | Script takes too long to calculate | The whole script needs more time than your plan of TradingView allows. |
-| [(no number)](https://joshautomated.com/pine-errors/unmatched-braces) | Unmatched braces in the pattern | A curly bracket in the pattern of str.format() is never closed. |
+| [no number](https://joshautomated.com/pine-errors/invalid-symbol) | Invalid symbol | The market that the script asks for does not exist, or it is written in another way. |
+| [no number](https://joshautomated.com/pine-errors/too-slow) | Script takes too long to calculate | The whole script needs more time than your plan of TradingView allows. |
+| [no number](https://joshautomated.com/pine-errors/unmatched-braces) | Unmatched braces in the pattern | A curly bracket in the pattern of str.format() is never closed. |
 
 ## Compile errors (CE): the red line in the Pine Editor
 
@@ -94,7 +97,8 @@ The editor underlines a place and puts the number behind the message.
 | [CE10276](https://joshautomated.com/pine-errors/ce10276) | Invalid value for begin_pos of str.substring | str.substring() is asked to start behind the end of the text. |
 | [CE10290](https://joshautomated.com/pine-errors/ce10290) | History-referencing operator on fields | You want the value a field had one bar ago. The square brackets then belong to the object, not to the field. |
 | [CE10294](https://joshautomated.com/pine-errors/ce10294) | Cannot assign to read only property 'isMutable' | This message is not meant for you. It comes from inside TradingView's own editor, at the moment a script tries to change a name that belongs to Pine. |
-| [(no number)](https://joshautomated.com/pine-errors/no-such-library) | The user does not have a published library titled | The script uses a library that TradingView cannot find under this name. |
+| [no number](https://joshautomated.com/pine-errors/compilation-timed-out) | Pine compilation was timed out | After about a minute TradingView gave up reading the script. |
+| [no number](https://joshautomated.com/pine-errors/no-such-library) | The user does not have a published library titled | The script uses a library that TradingView cannot find under this name. |
 
 ## Warnings (CW)
 
@@ -107,8 +111,9 @@ The script runs. Something in it is probably not what you meant.
 | [CW10004](https://joshautomated.com/pine-errors/cw10004) | Extract the call from the ternary operator | A function that remembers earlier bars stands in one half of a condition ? a : b. On the other bars it is not worked out, and it misses them. |
 | [CW10011](https://joshautomated.com/pine-errors/cw10011) | Shadowing built-in variable | You made a variable with the name of one that Pine brings along. From this line on yours counts, and the price of the same name is hidden. |
 | [CW10013](https://joshautomated.com/pine-errors/cw10013) | Shadowing variable which exists in parent scope | Inside the if a second variable with the same name is made. It lives only there, and the one outside never changes. |
-| [(no number)](https://joshautomated.com/pine-errors/pine-version-outdated) | This version of Pine Script is outdated | The script is written in an older version of Pine. It still runs, and TradingView recommends version 6. |
-| [(no number)](https://joshautomated.com/pine-errors/short-title-too-long) | The shorttitle is too long | The short name is longer than 10 characters. It is the one that stands on the chart. |
+| [CW10026](https://joshautomated.com/pine-errors/cw10026) | Inputs with the inline argument might not align correctly | Two settings share one line, and both have a title. They may not stand straight. |
+| [PINE_VERSION_OUTDATED](https://joshautomated.com/pine-errors/pine-version-outdated) | This version of Pine Script is outdated | The script is written in an older version of Pine. It still runs, and TradingView recommends version 6. |
+| [SHORT_TITLE_TOO_LONG](https://joshautomated.com/pine-errors/short-title-too-long) | The shorttitle is too long | The short name is longer than 10 characters. It is the one that stands on the chart. |
 
 ## The five that come up most in scripts written by a chat assistant
 
